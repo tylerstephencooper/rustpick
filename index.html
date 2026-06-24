@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>rustpick</title>
+    <link rel="icon" href="logo.png" />
+    <link data-trunk rel="copy-dir" href="Terminus" />
+    <link data-trunk rel="copy-file" href="assets/logo.png" />
+    <link data-trunk rel="css" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="shell">
+      <header class="hero ascii-box"><h1><img src="logo.png" alt="" />rustpick</h1></header>
+
+      <section class="workspace">
+        <div class="atlas-panel ascii-box">
+          <div class="panel-head"><h2>spectrum</h2><span>drag</span></div>
+          <canvas id="spectrum" width="960" height="430" aria-label="Saturation and hue color spectrum"></canvas>
+          <canvas id="value" width="960" height="60" aria-label="Lightness slider"></canvas>
+        </div>
+
+        <aside class="controls ascii-box">
+          <h2>codes</h2>
+          <div id="formats" class="formats"></div>
+
+          <h2>input</h2>
+          <div class="manual-grid">
+            <label for="hex-input">hex<input id="hex-input" placeholder="#ff3366" /></label>
+            <label for="rgb-input">rgb<input id="rgb-input" placeholder="255, 51, 102" /></label>
+            <label for="hsl-input">hsl<input id="hsl-input" placeholder="345, 100%, 60%" /></label>
+            <label for="hsv-input">hsv<input id="hsv-input" placeholder="345, 80%, 100%" /></label>
+          </div>
+          <p id="input-status" class="status"></p>
+        </aside>
+
+        <aside class="right-col">
+          <div class="swatch-card ascii-box">
+            <div id="big-swatch" class="big-swatch"></div>
+            <span id="swatch-name">#9598fd</span>
+          </div>
+
+          <section class="palette-panel ascii-box">
+            <div class="panel-head">
+              <h2>palette</h2>
+              <div class="actions">
+                <button id="pin-color">pin</button>
+                <button id="clear-seeds">clear</button>
+                <button id="generate-palette" class="primary">make</button>
+              </div>
+            </div>
+            <div id="seeds" class="seeds"></div>
+            <div id="palette" class="palette"></div>
+          </section>
+        </aside>
+      </section>
+      <footer class="repo-link"><a href="#" aria-label="git repository">git</a></footer>
+    </main>
+    <link data-trunk rel="rust" href="Cargo.toml" />
+  </body>
+</html>
