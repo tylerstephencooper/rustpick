@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="rustpick logo" width="96" height="96">
+  <img src="assets/logo.png" alt="rustpick logo" width="42" height="42" style="image-rendering: pixelated; image-rendering: crisp-edges;">
 </p>
 
 <h1 align="center" style="font-family: Terminus, monospace;">rustpick</h1>
