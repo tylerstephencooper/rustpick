@@ -19,6 +19,12 @@
           <div class="panel-head"><h2>spectrum</h2><span>drag</span></div>
           <canvas id="spectrum" width="960" height="430" aria-label="Saturation and hue color spectrum"></canvas>
           <canvas id="value" width="960" height="60" aria-label="Lightness slider"></canvas>
+          <label class="opacity-control" for="opacity-input">opacity <span id="opacity-value">100%</span><input id="opacity-input" type="range" min="0" max="100" value="100" /></label>
+
+          <section id="photo-panel" class="photo-panel ascii-box" style="display:none">
+            <div class="panel-head"><h2>photo sample</h2><span id="photo-status">drag image</span></div>
+            <canvas id="photo-canvas" width="1" height="1" aria-label="Imported image color sampler"></canvas>
+          </section>
         </div>
 
         <aside class="controls ascii-box">
@@ -33,6 +39,8 @@
             <label for="hsv-input">hsv<input id="hsv-input" placeholder="345, 80%, 100%" /></label>
           </div>
           <p id="input-status" class="status"></p>
+
+          <label class="file-picker" for="image-input"><span>jpg/png/jpeg/svg</span><input id="image-input" type="file" accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml" /></label>
         </aside>
 
         <aside class="right-col">
