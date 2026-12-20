@@ -4,67 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="A fast, minimal color picker. Palettes, contrast, every CSS format." />
     <title>rustpick</title>
-    <link rel="icon" href="logo.png" />
-    <link data-trunk rel="copy-dir" href="Terminus" />
     <link data-trunk rel="copy-file" href="assets/logo.png" />
-    <link data-trunk rel="css" href="styles.css" />
+    <link rel="icon" href="logo.png" />
+    <link data-trunk rel="copy-file" href="Terminus/LICENSE.txt" data-target-path="licenses" />
+    <link data-trunk rel="rust" href="Cargo.toml" data-target-name="rustpick" data-wasm-opt="z" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0a0a0a; }
+      #boot { position: fixed; inset: 0; display: grid; place-items: center; color: #8c8c8c; font: 14px monospace; }
+    </style>
   </head>
   <body>
-    <main id="app" class="shell">
-      <header class="hero ascii-box"><h1><img src="logo.png" alt="" />rustpick</h1></header>
-
-      <section class="workspace">
-        <div class="atlas-panel ascii-box">
-          <div class="panel-head"><h2>spectrum</h2><span>drag</span></div>
-          <canvas id="spectrum" width="960" height="430" aria-label="Saturation and hue color spectrum"></canvas>
-          <canvas id="value" width="960" height="60" aria-label="Lightness slider"></canvas>
-          <label class="opacity-control" for="opacity-input">opacity <span id="opacity-value">100%</span><input id="opacity-input" type="range" min="0" max="100" value="100" /></label>
-
-          <section id="photo-panel" class="photo-panel ascii-box" style="display:none">
-            <div class="panel-head"><h2>photo sample</h2><span id="photo-status">drag image</span></div>
-            <canvas id="photo-canvas" width="1" height="1" aria-label="Imported image color sampler"></canvas>
-          </section>
-        </div>
-
-        <aside class="controls ascii-box">
-          <h2>codes</h2>
-          <div id="formats" class="formats"></div>
-
-          <h2>input</h2>
-          <div class="manual-grid">
-            <label for="hex-input">hex<input id="hex-input" placeholder="#ff3366" /></label>
-            <label for="rgb-input">rgb<input id="rgb-input" placeholder="255, 51, 102" /></label>
-            <label for="hsl-input">hsl<input id="hsl-input" placeholder="345, 100%, 60%" /></label>
-            <label for="hsv-input">hsv<input id="hsv-input" placeholder="345, 80%, 100%" /></label>
-          </div>
-          <p id="input-status" class="status"></p>
-
-          <label class="file-picker" for="image-input"><span>jpg/png/jpeg/svg</span><input id="image-input" type="file" accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml" /></label>
-        </aside>
-
-        <aside class="right-col">
-          <div class="swatch-card ascii-box">
-            <div id="big-swatch" class="big-swatch"></div>
-            <span id="swatch-name">#9598fd</span>
-          </div>
-
-          <section class="palette-panel ascii-box">
-            <div class="panel-head">
-              <h2>palette</h2>
-              <div class="actions">
-                <button id="pin-color">pin</button>
-                <button id="clear-seeds">clear</button>
-                <button id="generate-palette" class="primary">make</button>
-              </div>
-            </div>
-            <div id="seeds" class="seeds"></div>
-            <div id="palette" class="palette"></div>
-          </section>
-        </aside>
-      </section>
-      <footer class="repo-link"><a href="https://github.com/tylerstephencooper/rustpick" aria-label="git repository">git</a></footer>
-    </main>
-    <link data-trunk rel="rust" href="Cargo.toml" />
+    <div id="boot" role="status">loading</div>
+    <noscript style="color: #eaeaea; font-family: monospace">rustpick needs JavaScript and WebAssembly.</noscript>
   </body>
 </html>

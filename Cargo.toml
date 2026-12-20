@@ -1,41 +1,29 @@
 [package]
 name = "rustpick"
-version = "0.1.0"
-edition = "2021"
-description = "Minimal Rust/WASM color picker."
+version = "0.2.0"
+edition = "2024"
+description = "Minimal GPU-rendered color picker built with GPUI."
 
 [lib]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-wasm-bindgen = "=0.2.105"
-js-sys = "=0.3.82"
+# Without default features GPUI builds on stable and needs no COOP/COEP headers on the web.
+gpui = { version = "0.3", default-features = false }
+image = { version = "0.25", default-features = false }
 
-[dependencies.web-sys]
-version = "=0.3.82"
-features = [
-  "Window",
-  "Document",
-  "Element",
-  "HtmlElement",
-  "HtmlCanvasElement",
-  "CanvasRenderingContext2d",
-  "CanvasGradient",
-  "MouseEvent",
-  "PointerEvent",
-  "Event",
-  "InputEvent",
-  "HtmlInputElement",
-  "HtmlImageElement",
-  "File",
-  "FileList",
-  "FileReader",
-  "Blob",
-  "ImageData",
-  "Clipboard",
-  "Navigator",
-  "CssStyleDeclaration",
-  "DomRect",
-  "console",
-  "NodeList"
-]
+[target.'cfg(target_family = "wasm")'.dependencies]
+gpui_platform = { version = "0.3", default-features = false }
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+
+[dev-dependencies]
+gpui = { version = "0.3", default-features = false, features = ["test-support"] }
+
+# Nearly all of the wasm is GPUI itself, so download size is what a visitor feels.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
