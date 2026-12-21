@@ -104,3 +104,20 @@ export const watch = (on) => {
   });
   listen("hashchange", () => on("link", location.hash));
 };
+
+// GPUI turns a finger into axis-locked scroll steps whenever it reads the touch as a pan, so the
+// app asks here where the finger really is, in the same units GPUI uses: CSS pixels from the
+// canvas corner.
+let finger = null;
+for (const kind of ["pointerdown", "pointermove", "pointerup"]) {
+  addEventListener(
+    kind,
+    (e) => {
+      if (e.pointerType === "touch" && e.isPrimary && e.target instanceof HTMLCanvasElement) {
+        finger = [e.offsetX, e.offsetY];
+      }
+    },
+    { capture: true, passive: true },
+  );
+}
+export const touch = () => finger;

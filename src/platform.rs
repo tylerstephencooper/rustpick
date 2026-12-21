@@ -54,6 +54,8 @@ mod imp {
         fn js_choose() -> Promise;
         #[wasm_bindgen(js_name = rasterize)]
         fn js_rasterize(file: &JsValue, max: u32) -> Promise;
+        #[wasm_bindgen(js_name = touch)]
+        fn js_touch() -> Option<Vec<f64>>;
         #[wasm_bindgen(js_name = watch)]
         fn js_watch(f: &Closure<dyn FnMut(String, JsValue) -> bool>);
     }
@@ -104,6 +106,12 @@ mod imp {
         closure.forget();
     }
 
+    /// Where the primary finger last touched the page.
+    pub fn finger() -> Option<gpui::Point<gpui::Pixels>> {
+        let at = js_touch()?;
+        Some(gpui::point(gpui::px(at[0] as f32), gpui::px(at[1] as f32)))
+    }
+
     pub fn random() -> f32 {
         js_sys::Math::random() as f32
     }
@@ -139,6 +147,9 @@ mod imp {
         None
     }
     pub fn watch(_: impl FnMut(Event) -> bool + 'static) {}
+    pub fn finger() -> Option<gpui::Point<gpui::Pixels>> {
+        None
+    }
 
     pub fn random() -> f32 {
         use std::hash::{BuildHasher, RandomState};

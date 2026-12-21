@@ -265,7 +265,7 @@ fn surface(
             });
             // A touch that stops a fling is a pan from its first pixel, so GPUI never offers it as
             // a touch drag. Every step of it is aimed where it began: one aimed here drags here,
-            // and none of them, nor the momentum after, scroll the page.
+            // following the real finger, and none of them, nor the momentum after, scroll the page.
             window.on_mouse_event({
                 let (state, hitbox) = (state.clone(), hitbox.clone());
                 move |e: &ScrollEvent, phase, window, cx| {
@@ -283,7 +283,8 @@ fn surface(
                         if s.dragging != Some(kind) {
                             return;
                         }
-                        s.finger += step;
+                        // Steps follow one axis only, so they are a fallback for the finger itself.
+                        s.finger = crate::platform::finger().unwrap_or(s.finger + step);
                         s.drag_move(at(s.finger), cx);
                         if matches!(e.touch_phase, TouchPhase::Ended | TouchPhase::Cancelled) {
                             s.drag_end(cx);
