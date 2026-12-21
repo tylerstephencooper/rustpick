@@ -126,6 +126,50 @@ fn a_finger_drags_the_field_instead_of_scrolling(cx: &mut TestAppContext) {
     assert_eq!(p.rect("field").top(), top);
 }
 
+impl Page<'_> {
+    /// One finger along `path`, a millisecond a step: fast enough to fling.
+    fn swipe(&mut self, id: u64, path: &[Point<Pixels>]) {
+        let last = path.len() - 1;
+        for (i, &position) in path.iter().enumerate() {
+            let phase = match i {
+                0 => TouchPhase::Started,
+                i if i == last => TouchPhase::Ended,
+                _ => TouchPhase::Moved,
+            };
+            self.cx.simulate_event(TouchEvent { id: TouchId(id), phase, position, predicted_position: None, force: None });
+        }
+    }
+}
+
+#[gpui::test]
+fn a_sideways_swipe_does_not_scroll(cx: &mut TestAppContext) {
+    let mut p = Page::open(cx, (390.0, 600.0));
+    let top = p.rect("field").top();
+    // Right to left, which would scroll down. The page margin is clear of anything draggable.
+    let y = p.rect("page").center().y;
+    let path: Vec<_> = (0..8).map(|i| point(px(380.0 - 40.0 * i as f32), y)).collect();
+    p.swipe(1, &path);
+    p.cx.run_until_parked();
+    assert_eq!(p.rect("field").top(), top);
+}
+
+#[gpui::test]
+fn a_finger_that_stops_a_fling_drags_the_field(cx: &mut TestAppContext) {
+    let mut p = Page::open(cx, (390.0, 600.0));
+    let x = px(4.0);
+    let path: Vec<_> = (0..8).map(|i| point(x, px(560.0 - 30.0 * i as f32))).collect();
+    p.swipe(1, &path);
+    let before = p.color();
+    let top = p.rect("field").top();
+    let (from, to) = (p.at("field", [0.5, 0.55]), p.at("field", [0.5, 0.9]));
+    p.swipe(2, &[from, point(from.x, (from.y + to.y) / 2.0), to]);
+    assert_ne!(p.color(), before);
+    let hsv = p.read(|s| s.pick.hsv);
+    assert!((hsv.v - 0.1).abs() < 0.02, "{hsv:?}");
+    assert_eq!(p.rect("field").top(), top, "the page scrolled");
+    assert_eq!(p.read(|s| s.dragging), None);
+}
+
 #[gpui::test]
 fn typing_a_color_follows_live_and_bad_text_changes_nothing(cx: &mut TestAppContext) {
     let mut p = Page::open(cx, WIDE);

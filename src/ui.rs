@@ -4,7 +4,7 @@
 use gpui::{
     AnyElement, Bounds, ClickEvent, Context, Corners, CursorStyle, Div, ElementId, Entity,
     InteractiveElement, IntoElement, KeyDownEvent, MouseButton, MouseDownEvent, MouseMoveEvent,
-    MouseUpEvent, ParentElement, Pixels, Render, SharedString, Stateful,
+    MouseUpEvent, ParentElement, Pixels, Render, ScrollEvent, ScrollSource, SharedString, Stateful,
     StatefulInteractiveElement, Styled, TouchDragEvent, TouchPhase, Window, canvas, div, fill,
     linear_color_stop, linear_gradient, outline, point, prelude::FluentBuilder, px, size,
 };
@@ -97,6 +97,8 @@ impl Render for State {
         named(div(), "page")
             .size_full()
             .overflow_y_scroll()
+            // A sideways swipe is not a scroll: without this GPUI turns it into one up or down.
+            .restrict_scroll_to_axis()
             .bg(BG)
             .font_family(crate::FAMILY)
             .text_size(px(14.0))
@@ -259,6 +261,34 @@ fn surface(
                             }
                         });
                     }
+                }
+            });
+            // A touch that stops a fling is a pan from its first pixel, so GPUI never offers it as
+            // a touch drag. Every step of it is aimed where it began: one aimed here drags here,
+            // and none of them, nor the momentum after, scroll the page.
+            window.on_mouse_event({
+                let (state, hitbox) = (state.clone(), hitbox.clone());
+                move |e: &ScrollEvent, phase, window, cx| {
+                    if !phase.bubble() || e.source != ScrollSource::Touch || !hitbox.is_hovered(window) {
+                        return;
+                    }
+                    cx.stop_propagation();
+                    let step = e.delta.pixel_delta(window.line_height());
+                    state.update(cx, |s, cx| {
+                        if e.touch_phase == TouchPhase::Started && s.dragging.is_none() {
+                            s.finger = e.position;
+                            window.focus(&s.focus, cx);
+                            s.drag_start(kind, at(e.position), cx);
+                        }
+                        if s.dragging != Some(kind) {
+                            return;
+                        }
+                        s.finger += step;
+                        s.drag_move(at(s.finger), cx);
+                        if matches!(e.touch_phase, TouchPhase::Ended | TouchPhase::Cancelled) {
+                            s.drag_end(cx);
+                        }
+                    });
                 }
             });
             // Moves and the release count wherever they land, so a drag can leave the surface. Both

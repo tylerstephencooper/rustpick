@@ -47,6 +47,9 @@ pub struct State {
     pub pick: Pick,
     pub input: Entity<Input>,
     pub dragging: Option<Surface>,
+    /// Where the finger is in a drag that GPUI reports as a pan: one that began by stopping a
+    /// fling, which comes as scroll steps instead of a touch drag.
+    pub finger: gpui::Point<gpui::Pixels>,
     pub harmony: Harmony,
     pub ramps: Vec<Ramp>,
     pub export: Export,
@@ -86,6 +89,7 @@ impl State {
             pick: Pick { hsv: Hsv { h: 0.0, s: 0.0, v: 0.0 }.moved_to(start), alpha: start.a },
             input,
             dragging: None,
+            finger: gpui::Point::default(),
             harmony: Harmony::Shades,
             ramps: Vec::new(),
             export: Export::Css,
